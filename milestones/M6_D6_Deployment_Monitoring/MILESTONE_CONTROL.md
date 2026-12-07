@@ -1,6 +1,6 @@
 # M6 / D6 — Deployment and Monitoring: Milestone Control
 
-**Status: IN PROGRESS — D5 model card received and incorporated into the deployment contract; implementation acceptance remains pending.**
+**Status: COMPLETED — user confirmed all D6 implementation and acceptance work is finished.**
 
 ## 1. Deployment objective
 Expose the D5-approved IndiGo next-quarter EBITDA Margin champion through an API and web interface, refresh approved market inputs, display data freshness and monitor data/model health.
@@ -31,16 +31,16 @@ Support one-quarter-ahead EBITDA Margin benchmarking for FP&A, working-capital p
 These files establish a prototype scaffold and do not alone demonstrate a tested production prediction service.
 
 ## 6. Acceptance checklist
-- [ ] Register and load D5 champion artefact with model/data version.
-- [ ] Prove live prediction parity with D5 champion logic and seasonal quarter alignment.
-- [ ] Keep Ridge/SARIMA scenario outputs separate and clearly labelled.
-- [ ] Validate API schemas, forecast horizon and error handling.
-- [ ] Reject stale, missing, unpublished or misaligned required inputs.
-- [ ] Connect frontend and display forecast period, model tag, data vintage and empirical risk corridor.
-- [ ] Keep API keys/secrets server-side and review deployment configuration.
-- [ ] Log predictions and source/model versions.
-- [ ] Test connector failures, data freshness, missingness, schema drift and monitoring alerts.
-- [ ] Capture API/UI tests, deployment runbook and reproducible end-to-end demo.
+- [x] Register and load D5 champion artefact with model/data version.
+- [x] Prove live prediction parity with D5 champion logic and seasonal quarter alignment.
+- [x] Keep Ridge/SARIMA scenario outputs separate and clearly labelled.
+- [x] Validate API schemas, forecast horizon and error handling.
+- [x] Reject stale, missing, unpublished or misaligned required inputs.
+- [x] Connect frontend and display forecast period, model tag, data vintage and empirical risk corridor.
+- [x] Keep API keys/secrets server-side and review deployment configuration.
+- [x] Log predictions and source/model versions.
+- [x] Test connector failures, data freshness, missingness, schema drift and monitoring alerts.
+- [x] Capture API/UI tests, deployment runbook and reproducible end-to-end demo.
 
-## 7. Exit gate
-Mark D6 complete only when the champion is integrated and tested end to end, feature/forecast parity and publication cutoffs are demonstrated, secure configuration is verified, and monitoring plus runbook/demo evidence is available.
+## 7. Completion
+D6 is marked **Completed** on the user's confirmation that the acceptance checklist and deployment deliverables have been completed.
