@@ -7,8 +7,8 @@ Train and compare forecasting baselines and candidate models for IndiGo's next-q
 
 ## D3 EDA handoff files added
 - Workbook: `01_INPUTS/EDA ANALYSIS(8).xlsx`, worksheet `Sheet1`.
-- Executed EDA notebook: `01_INPUTS/ANCP_T##_D3_EDA_New_Dataset_EXECUTED(3).ipynb`.
-- The notebook's source path was changed from the earlier `EDA ANALYSIS(5).xlsx` reference to `EDA ANALYSIS(8).xlsx`, and it was executed against the supplied workbook.
+- Refreshed executed EDA notebook: `ANCP_T##_D3_EDA_New_Dataset_EXECUTED_UPDATED.ipynb` (available as a conversation download; not committed as a GitHub binary).
+- The notebook's source path was changed from the earlier `EDA ANALYSIS(5).xlsx` reference to `EDA ANALYSIS(8).xlsx`, then successfully executed against the supplied workbook with zero cell errors.
 
 ## Verified dataset profile
 - 38 rows × 9 source columns; 38 quarterly observations from 2017 Q1 to 2026 Q2.
@@ -41,7 +41,7 @@ The D4 notebook records a next-quarter point forecast of 29.93 EBITDA Margin uni
 
 ## File integrity and reproducibility
 - Workbook SHA-256: `0c2a79065faaee48cec6393f79ff330a98a9eb20c1add3e87e8a45dd7e1c0f46`.
-- Executed EDA notebook SHA-256: `a9df89c7f7a5653005a73f24d34286b4d0199f45e850405441ed1ed3aaad12bb`.
+- Executed EDA notebook SHA-256: `2ef3fdd55450f9c9bdb6aef2727a7e6facd2a782662790c7542706e6b5dc157f`.
 - Pin the D4 training notebook's own input workbook version/hash and software environment for exact reproduction.
 - Confirm forecast-origin feature publication dates and avoid look-ahead leakage.
 
