@@ -1,84 +1,115 @@
-# M5 / D5 — Model Evaluation & Validation
+# M5 / D5 — Model Evaluation and Validation
 
-**Status: COMPLETED.** This README reflects the executed D5 model-evaluation results and the decision recorded in the D5 memorandum. The selected model is Seasonal Naive for one-quarter-ahead EBITDA Margin forecasting.
+**Status: COMPLETED.** This README is aligned to the executed notebook `capstone (7)(1).ipynb`. Its selected model is SARIMA, not Seasonal Naive.
 
-## 1. D5 evaluation scope
+## 1. Evaluation design
 
-| Item | Details |
+| Item | Executed notebook result |
 |---|---|
-| Target | Next-quarter EBITDA Margin (%) |
-| Raw observations | 38 quarterly records, 2017 Q1–2026 Q2 |
-| Usable supervised observations | 34 |
-| Data split | 20 training / 7 validation / 7 test (chronological) |
-| Locked holdout | 2024 Q3–2026 Q1 (7 quarters) |
-| Models compared | 9 candidate and baseline approaches |
-| Selected model | Seasonal Naive |
+| Target | IndiGo EBITDA Margin |
+| Historical observations | 38 quarterly observations |
+| Coverage | 2017 Q1–2026 Q2 |
+| Validation design | Expanding-window walk-forward |
+| Forecast horizon per fold | One quarter ahead |
+| Initial training observations | 20 |
+| Successful folds | 18 |
+| Failed folds | 0 |
+| Candidate SARIMA specifications | 7 |
 
-The evaluation uses chronological ordering without random shuffling. The validation set is used for model selection, and the final seven quarters are held out for out-of-sample evaluation.
+This notebook's validation design is not the separate 20/7/7 train-validation-test split described in the earlier D5 memorandum. Do not combine metrics from those different experiments.
 
-## 2. Model decision
+## 2. Selected model
 
-**Seasonal Naive was selected as the primary one-quarter-ahead benchmark** because it achieved the lowest validation MAE and the lowest reported holdout error in the executed comparison.
+**Selected model: SARIMA(0,1,1)(1,0,0,4).**
 
-Seasonal Naive predicts the next quarter's EBITDA Margin by repeating the margin from the corresponding quarter in the previous year. It is transparent and performed strongly on this historical sample. However, it does not directly respond to changes in fuel prices, exchange rates or inflation.
+The selection rule is the lowest walk-forward MAE among model specifications that completed all validation folds successfully.
 
-ETS and Gradient Boosting were retained as secondary comparison models. They provide useful cross-checks but did not outperform Seasonal Naive on the reported holdout results.
+| Model | Walk-forward MAE (pp) | Walk-forward RMSE (pp) |
+|---|---:|---:|
+| **SARIMA(0,1,1)(1,0,0,4) — selected** | **8.307** | **10.986** |
+| SARIMA(1,1,2)(1,0,1,4) | 9.167 | 11.036 |
+| SARIMA(2,1,1)(1,0,0,4) | 9.853 | 13.559 |
+| SARIMA(1,0,1)(1,0,1,4) | 11.522 | 13.456 |
+| SARIMA(1,0,1)(1,0,0,4) | 11.861 | 14.131 |
+| SARIMA(1,1,1)(1,1,1,4) | 39.063 | 122.539 |
+| SARIMA(0,1,2)(0,1,2,4) | 3,008,763,667.875 | 12,765,098,134.097 |
 
-## 3. Selected-model performance
+The last specification completed all folds but produced extremely large errors; it is not competitive. The selected model had 18 successful folds and no failed folds.
 
-The following are the selected Seasonal Naive metrics from the D5 evaluation output. Values are in EBITDA Margin percentage points, except MASE.
+## 3. Benchmark comparison
 
-| Selected-model metric | Result |
+| Model | Walk-forward MAE (pp) | Walk-forward RMSE (pp) |
+|---|---:|---:|
+| **Selected SARIMA** | **8.307** | **10.986** |
+| Seasonal Naive | 8.611 | 14.159 |
+
+The selected SARIMA outperformed Seasonal Naive on both MAE and RMSE in this notebook's walk-forward comparison. Seasonal Naive is a benchmark only; it is not the selected model in this run.
+
+## 4. Forecast result
+
+After selection, SARIMA(0,1,1)(1,0,0,4) was refitted using all 38 historical observations. The notebook generated an eight-quarter forecast.
+
+| Quarter | Forecast EBITDA Margin |
 |---|---:|
-| Validation MAE | **7.47 percentage points** |
-| Holdout test MAE | **3.95 percentage points** |
-| Holdout test RMSE | **4.71 percentage points** |
-| Holdout test MASE | **0.24** |
+| **2026 Q3** | **24.986%** |
+| 2026 Q4 | 24.826% |
+| 2027 Q1 | 23.162% |
+| 2027 Q2 | 25.147% |
+| 2027 Q3 | 24.577% |
+| 2027 Q4 | 24.542% |
+| 2028 Q1 | 24.173% |
+| 2028 Q2 | 24.613% |
 
-The underlying notebook values are approximately 7.470 for validation MAE, 3.948 for test MAE, 4.714 for test RMSE and 0.237 for test MASE. Rounded values are shown above for readability.
+2026 Q3 forecast intervals:
+- 80% interval: **7.931%–42.042%**
+- 95% interval: **−1.098%–51.071%**
 
-## 4. Forecast outcome
+These are SARIMA model-generated forecast intervals. They should not be confused with the earlier D5 memorandum's empirical risk buffer of 16.9%–35.4%.
 
-The D5 memorandum records a corrected **2026 Q3 EBITDA Margin point forecast of 26.11%**. This replaces the earlier D4 draft forecast of 29.93%, which the D5 memorandum identifies as a seasonal-alignment error.
+## 5. Final model audit
 
-The approximate **16.9%–35.4%** range (26.11% ±9.24 percentage points) is an empirical risk buffer based on observed forecast errors. It is **not** a model-generated confidence interval and does not guarantee the realised margin.
+| Diagnostic | Notebook output | Interpretation |
+|---|---:|---|
+| Optimizer convergence | True | Model fitting converged |
+| Ljung–Box p-value, lag 4 | 0.9257 | No significant residual autocorrelation detected |
+| Ljung–Box p-value, lag 8 | 0.7314 | No significant residual autocorrelation detected |
+| Jarque–Bera p-value | 0.0070 | Residual normality rejected at 5% |
+| ARCH LM p-value | 0.0017 | Potential time-varying residual variance |
+| Forecast stability | PASS | Stability checks passed |
 
-This is a historical D5 forecast for 2026 Q3, not a current live forecast.
+The diagnostics do not prove that the model will forecast accurately. The non-normal residuals and potential heteroscedasticity should be treated as model-risk considerations.
 
-## 5. Validation design and leakage controls
+## 6. Macro sensitivity analysis
 
-- Rows were sorted chronologically by year and quarter.
-- The split was 20 training, 7 validation and 7 holdout test observations.
-- Random shuffling and random k-fold validation were avoided to prevent future information leaking into earlier periods.
-- Predictor lags and rolling features were aligned to use information available at the forecast origin.
-- Seasonal Naive uses the corresponding quarter from the previous year.
-- Model selection was based on validation MAE before the locked holdout was used for final evaluation.
-- Scaling and the MASE reference scale were fitted using training data only, as recorded in the evaluation workflow.
+The notebook includes an illustrative Brent crude and USD/INR sensitivity matrix. The fitted historical regression has R-squared **0.1811**. The coefficients represent conditional historical associations, not causal effects. The sensitivity analysis is not a separately validated causal forecast.
 
-## 6. Business interpretation
+| Scenario | Stressed EBITDA Margin |
+|---|---:|
+| Best-case scenario in notebook | 28.56% |
+| Baseline average SARIMA forecast | 24.50% |
+| Worst-case scenario in notebook | 20.45% |
 
-The holdout MAE of 3.95 percentage points means that the average absolute difference between the Seasonal Naive forecast and actual EBITDA Margin was approximately 3.95 percentage points across the seven test quarters.
+## 7. Reconciliation with the earlier D5 memorandum
 
-For financial planning, an over-prediction may lead to excessive confidence in expected profitability, delayed cost-control action or insufficient liquidity buffers. An under-prediction may lead to unnecessarily conservative budgeting, excess cash buffers or missed operating opportunities. Forecasts should therefore be used as planning inputs alongside sensitivity analysis and management judgement.
+The earlier D5 memorandum selected Seasonal Naive and reported 7.47 pp validation MAE, 3.95 pp holdout MAE, 4.71 pp holdout RMSE, 0.24 MASE and a 26.11% 2026 Q3 forecast. Those results belong to that earlier evaluation artifact.
 
-## 7. Limitations
+The newly uploaded executed notebook is a separate model run. It selects SARIMA(0,1,1)(1,0,0,4), reports walk-forward MAE 8.307 pp and RMSE 10.986 pp, and forecasts 24.986% for 2026 Q3. **For this README and the linked notebook, the executed notebook's SARIMA results are the governing results.** Preserve the earlier memorandum as historical evidence; do not blend its metrics with this run.
 
-- The holdout contains only seven quarters; model rankings should be treated as provisional.
-- Seasonal Naive is a historical benchmark and does not react to new crude-oil, USD/INR or inflation shocks.
-- ETS and Gradient Boosting are secondary cross-checks, not the selected D5 model.
-- The empirical forecast range is a risk buffer, not a model-native confidence interval.
-- The oil benchmark is a proxy and should not be described as IndiGo's actual ATF landed cost.
-- Results depend on correct forecast timing and availability of the underlying quarterly financial and macroeconomic data.
-- Additional rolling-origin evaluation as new quarters become available would strengthen confidence in model stability.
+## 8. Limitations
 
-## 8. Folder map
+- The historical dataset contains only 38 quarterly observations.
+- Expanding-window validation contains 18 one-quarter-ahead folds; future performance may differ.
+- Residual normality was rejected and ARCH testing indicates potential time-varying variance.
+- Macro regression and sensitivity outputs show association and illustrative scenarios, not causal effects.
+- The crude benchmark is a proxy and is not confirmed as IndiGo's actual ATF landed cost.
+- The model should be monitored and re-evaluated as new quarterly observations become available.
 
-- [01_INPUTS](01_INPUTS/README.md) — input data contract and source lineage.
-- [02_WORKING](02_WORKING/README.md) — notebook and code evidence index.
-- [03_DELIVERABLES](03_DELIVERABLES/README.md) — submitted D5 memorandum.
-- [04_EVIDENCE](04_EVIDENCE/README.md) — evaluation metrics, leakage audit and error analysis.
-- [05_REFERENCES](05_REFERENCES/README.md) — methods and references.
+## 9. Working notebook and supporting outputs
 
-## 9. Completion status
+The uploaded source notebook is `capstone (7)(1).ipynb`. The permanent GitHub notebook link is pending binary-file commit; the README should link to the committed notebook once available.
 
-D5 is **Completed** as a model evaluation and validation milestone. Seasonal Naive is the selected benchmark, with ETS and Gradient Boosting retained as secondary comparisons. The results support a transparent historical benchmark, while the small holdout and lack of direct macroeconomic responsiveness should be considered when using the forecast for business decisions.
+The notebook exports SARIMA model comparisons, walk-forward fold details, eight-quarter forecast, stability diagnostics, residual diagnostics and macro stress-test outputs.
+
+## 10. Completion
+
+D5 evaluation documentation is aligned to the executed notebook's SARIMA selection and outputs. Seasonal Naive remains a comparator, not the selected model in this experiment.
