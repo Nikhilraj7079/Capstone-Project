@@ -1,6 +1,6 @@
 # M5 / D5 — Model Evaluation and Validation
 
-**Status: COMPLETED.** This README is aligned to the executed notebook `capstone (7)(1).ipynb`. Its selected model is SARIMA, not Seasonal Naive.
+**Status: COMPLETED.** This README is aligned to the executed notebook `capstone (7)(1).ipynb`. Its selected model is SARIMAX, not Seasonal Naive.
 
 ## 1. Evaluation design
 
@@ -14,25 +14,25 @@
 | Initial training observations | 20 |
 | Successful folds | 18 |
 | Failed folds | 0 |
-| Candidate SARIMA specifications | 7 |
+| Candidate SARIMAX specifications | 7 |
 
 This notebook's validation design is not the separate 20/7/7 train-validation-test split described in the earlier D5 memorandum. Do not combine metrics from those different experiments.
 
 ## 2. Selected model
 
-**Selected model: SARIMA(0,1,1)(1,0,0,4).**
+**Selected implementation: SARIMAX class without exogenous regressors (equivalent to SARIMA)X(0,1,1)(1,0,0,4) implementation (no exogenous regressors; equivalent to SARIMAX).**
 
 The selection rule is the lowest walk-forward MAE among model specifications that completed all validation folds successfully.
 
 | Model | Walk-forward MAE (pp) | Walk-forward RMSE (pp) |
 |---|---:|---:|
-| **SARIMA(0,1,1)(1,0,0,4) — selected** | **8.307** | **10.986** |
-| SARIMA(1,1,2)(1,0,1,4) | 9.167 | 11.036 |
-| SARIMA(2,1,1)(1,0,0,4) | 9.853 | 13.559 |
-| SARIMA(1,0,1)(1,0,1,4) | 11.522 | 13.456 |
-| SARIMA(1,0,1)(1,0,0,4) | 11.861 | 14.131 |
-| SARIMA(1,1,1)(1,1,1,4) | 39.063 | 122.539 |
-| SARIMA(0,1,2)(0,1,2,4) | 3,008,763,667.875 | 12,765,098,134.097 |
+| **SARIMAXX(0,1,1)(1,0,0,4) implementation (no exogenous regressors; equivalent to SARIMAX) — selected** | **8.307** | **10.986** |
+| SARIMAX(1,1,2)(1,0,1,4) | 9.167 | 11.036 |
+| SARIMAX(2,1,1)(1,0,0,4) | 9.853 | 13.559 |
+| SARIMAX(1,0,1)(1,0,1,4) | 11.522 | 13.456 |
+| SARIMAX(1,0,1)(1,0,0,4) | 11.861 | 14.131 |
+| SARIMAX(1,1,1)(1,1,1,4) | 39.063 | 122.539 |
+| SARIMAX(0,1,2)(0,1,2,4) | 3,008,763,667.875 | 12,765,098,134.097 |
 
 The last specification completed all folds but produced extremely large errors; it is not competitive. The selected model had 18 successful folds and no failed folds.
 
@@ -40,14 +40,14 @@ The last specification completed all folds but produced extremely large errors; 
 
 | Model | Walk-forward MAE (pp) | Walk-forward RMSE (pp) |
 |---|---:|---:|
-| **Selected SARIMA** | **8.307** | **10.986** |
+| **Selected SARIMAX** | **8.307** | **10.986** |
 | Seasonal Naive | 8.611 | 14.159 |
 
-The selected SARIMA outperformed Seasonal Naive on both MAE and RMSE in this notebook's walk-forward comparison. Seasonal Naive is a benchmark only; it is not the selected model in this run.
+The selected SARIMAX outperformed Seasonal Naive on both MAE and RMSE in this notebook's walk-forward comparison. Seasonal Naive is a benchmark only; it is not the selected model in this run.
 
 ## 4. Forecast result
 
-After selection, SARIMA(0,1,1)(1,0,0,4) was refitted using all 38 historical observations. The notebook generated an eight-quarter forecast.
+After selection, SARIMAXX(0,1,1)(1,0,0,4) implementation (no exogenous regressors; equivalent to SARIMAX) was refitted using all 38 historical observations. The notebook generated an eight-quarter forecast.
 
 | Quarter | Forecast EBITDA Margin |
 |---|---:|
@@ -64,7 +64,7 @@ After selection, SARIMA(0,1,1)(1,0,0,4) was refitted using all 38 historical obs
 - 80% interval: **7.931%–42.042%**
 - 95% interval: **−1.098%–51.071%**
 
-These are SARIMA model-generated forecast intervals. They should not be confused with the earlier D5 memorandum's empirical risk buffer of 16.9%–35.4%.
+These are SARIMAX implementation (without exogenous regressors)-generated forecast intervals. They should not be confused with the earlier D5 memorandum's empirical risk buffer of 16.9%–35.4%.
 
 ## 5. Final model audit
 
@@ -86,14 +86,14 @@ The notebook includes an illustrative Brent crude and USD/INR sensitivity matrix
 | Scenario | Stressed EBITDA Margin |
 |---|---:|
 | Best-case scenario in notebook | 28.56% |
-| Baseline average SARIMA forecast | 24.50% |
+| Baseline average SARIMAX forecast | 24.50% |
 | Worst-case scenario in notebook | 20.45% |
 
 ## 7. Reconciliation with the earlier D5 memorandum
 
 The earlier D5 memorandum selected Seasonal Naive and reported 7.47 pp validation MAE, 3.95 pp holdout MAE, 4.71 pp holdout RMSE, 0.24 MASE and a 26.11% 2026 Q3 forecast. Those results belong to that earlier evaluation artifact.
 
-The newly uploaded executed notebook is a separate model run. It selects SARIMA(0,1,1)(1,0,0,4), reports walk-forward MAE 8.307 pp and RMSE 10.986 pp, and forecasts 24.986% for 2026 Q3. **For this README and the linked notebook, the executed notebook's SARIMA results are the governing results.** Preserve the earlier memorandum as historical evidence; do not blend its metrics with this run.
+The newly uploaded executed notebook is a separate model run. It selects SARIMAXX(0,1,1)(1,0,0,4) implementation (no exogenous regressors; equivalent to SARIMAX), reports walk-forward MAE 8.307 pp and RMSE 10.986 pp, and forecasts 24.986% for 2026 Q3. **For this README and the linked notebook, the executed notebook's SARIMAX results are the governing results.** Preserve the earlier memorandum as historical evidence; do not blend its metrics with this run.
 
 ## 8. Limitations
 
@@ -108,8 +108,8 @@ The newly uploaded executed notebook is a separate model run. It selects SARIMA(
 
 The uploaded source notebook is `capstone (7)(1).ipynb`. The permanent GitHub notebook link is pending binary-file commit; the README should link to the committed notebook once available.
 
-The notebook exports SARIMA model comparisons, walk-forward fold details, eight-quarter forecast, stability diagnostics, residual diagnostics and macro stress-test outputs.
+The notebook exports SARIMAX implementation (without exogenous regressors) comparisons, walk-forward fold details, eight-quarter forecast, stability diagnostics, residual diagnostics and macro stress-test outputs.
 
 ## 10. Completion
 
-D5 evaluation documentation is aligned to the executed notebook's SARIMA selection and outputs. Seasonal Naive remains a comparator, not the selected model in this experiment.
+D5 evaluation documentation is aligned to the executed notebook's SARIMAX selection and outputs. Seasonal Naive remains a comparator, not the selected model in this experiment.
