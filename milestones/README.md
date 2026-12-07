@@ -12,13 +12,13 @@
 | M4 | D4 — Model Training | Target/features, baselines, candidate models and training evidence | **Completed — updated 7-Dec-2026** | [M4](M4_D4_Modelling/) |
 | M5 | D5 — Model Evaluation & Validation | Holdout evaluation, leakage audit, error costs, robustness and uncertainty | **Completed — updated from D5 memorandum** | [M5](M5_D5_Model_Evaluation/) |
 | M6 | D6 — Deployment & Monitoring | D5 champion integration, API/UI, data refresh, security, testing and monitoring | **In Progress — model card incorporated** | [M6](M6_D6_Deployment_Monitoring/) |
-| M7 | D7 — Final Communication | Final report, model card, presentation and reproducible demo | **Todo** | [M7](M7_D7_Final_Communication/) |
+| M7 | D7 — Final Communication | Final report, model card, presentation and reproducible demo | **In Progress — drafts reviewed** | [M7](M7_D7_Final_Communication/) |
 
 ## Delivery sequence
 
 `M1/D1 → M2/D2 → M3/D3 → M4/D4 → M5/D5 → M6/D6 → M7/D7`
 
-D1–D5 are recorded as completed. M6 / D6 is the active implementation phase; M7 / D7 remains Todo.
+D1–D5 are recorded as completed. M6 remains in implementation/acceptance. M7 has entered final communication preparation; submitted drafts are being reconciled before approval.
 
 ## M4 / D4 evidence — updated 7-Dec-2026
 
@@ -34,6 +34,12 @@ The November 2026 model card (`d5-v1`, dataset `data-v1.0`) is now recorded as t
 
 D6 remains in progress: model card incorporation does not prove the API/UI is integrated or production-ready. Remaining acceptance evidence includes champion/feature parity, finalised forecast-time cutoffs, stale/missing-input handling, secure secrets, end-to-end API/UI tests, refresh and monitoring controls, and a reproducible deployment demo.
 
+## M7 / D7 final communication — drafts reviewed
+
+The D7 workspace now records three reviewed inputs: the `Final Decision-Maker Report (Draft)` (v1.0, 11-Nov-2026), the November 2026 IndiGo EBITDA Margin model card (`d5-v1` / `data-v1.0`), and the checkpoint presentation with speaker notes. The D7 narrative carries forward the D5 Seasonal Naive champion, holdout MAE 3.95 pp, RMSE 4.71 pp, MASE 0.24 and historical 2026 Q3 forecast 26.11% (empirical corridor 16.87%–35.35%).
+
+Before final sign-off, D7 must reconcile the original PAT Margin wording in the charter with the final EBITDA Margin target; distinguish the D5 Seasonal Naive champion from Ridge/SARIMA scenario challengers and the app's separate SARIMAX implementation; validate the app's SARIMAX on the same seven-quarter holdout before quoting its ₹95.86 Cr projection (or label it exploratory); confirm team roles; and reproduce the dashboard/demo. The received report, model card and deck are drafts/review inputs, not proof of a final approved submission package.
+
 ## Standard artifact rule
 
 A README or folder is not proof that a binary deliverable is in GitHub. File manifests must distinguish received files from committed files. Do not claim a PDF or notebook has been uploaded until its exact repository path is verified.
@@ -48,7 +54,7 @@ A README or folder is not proof that a binary deliverable is in GitHub. File man
 | M4 | Own versioned modelling dataset, feature engineering, splits and experiments |
 | M5 | Freeze/evaluate M4 model and data vintage; own holdout predictions and error evidence |
 | M6 | Consume D5-approved champion and feature contract; own runtime, refresh and monitoring data |
-| M7 | Reference approved versions for final communication |
+| M7 | Reference approved versions for final communication; own final report, slides, model card and demo evidence |
 
 ## Governance links
 
