@@ -1,36 +1,55 @@
 # M4 / D4 — Model Training and Forecasting
 
-**Status: COMPLETED.** The D4 expanded training report and updated model-training notebook have been submitted and documented. Source-workbook/version and clean-run reproducibility caveats remain recorded as handoff controls for M6 / D6.
+**Status: COMPLETED — updated source files received 7-Dec-2026.**
 
 ## Scope
-Train and compare forecasting baselines and candidate models for IndiGo's next-quarter **EBITDA Margin**. PAT-margin experiment records in the legacy structured pipeline are separate and must not be reported as current EBITDA results.
+Train and compare forecasting approaches for IndiGo's next-quarter **EBITDA Margin**. The target is `Target_Next_Q_EBITDA`, created by shifting EBITDA Margin forward by one quarter. PAT Margin is not the target in this assignment.
 
-## D4 assignment artifacts received
-- **Expanded report:** `ANCP_T##_D4_Expanded_Model_Training_Report.pdf` — received 23-Nov-2026; binary repository upload is pending.
-- **Updated notebook:** `ML_Model_Training(5).ipynb` — received 23-Nov-2026; binary repository upload is pending.
-- Earlier report version: `ANCP_T##_D4_Expanded_Model_Training_Report(1).pdf` was received in the same update and is treated as the supplied report copy, not as a separate experiment.
-- Existing experiment log and run instructions remain under [04_EVIDENCE](04_EVIDENCE/README.md).
+## Latest D4 artifacts received
+- **Expanded report:** `ANCP_T##_D4_Expanded_Model_Training_Report(3).pdf` (5 pages).
+- **Updated notebook:** `ML_Model_Training(8).ipynb`.
+- The report and notebook above are the latest D4 source versions supplied on 7-Dec-2026. Earlier versions remain historical and should not be treated as the latest files.
 
-## Methodology and results recorded in the D4 report
-- 38 raw quarterly observations (2017 Q1–2026 Q2); 34 usable supervised rows.
-- Ten features: current EBITDA Margin, EBITDA lag 1, two-quarter EBITDA rolling mean, current/lagged USD-INR, current/lagged monthly oil benchmark quarterly mean, two-quarter oil rolling mean, CPI and WPI.
-- Chronological split: 20 train / 7 validation / 7 test; no random shuffle.
-- Nine candidate approaches: Seasonal Naive, Historical Mean, Ridge, Lasso, Elastic Net, Random Forest, Gradient Boosting, XGBoost and ETS.
-- Seasonal Naive selected on validation MAE 7.470; saved test MAE/RMSE/MASE 3.948 / 4.714 / 0.237.
+## Dataset and feature engineering
+- 38 raw quarterly observations covering 2017 Q1–2026 Q2.
+- 34 usable supervised observations after target shifting and lag/rolling feature creation.
+- Ten model features: current EBITDA Margin, EBITDA lag 1, two-quarter EBITDA rolling average, current and lagged USD/INR, current and lagged monthly oil benchmark quarterly mean, two-quarter oil rolling average, CPI inflation quarterly mean and WPI inflation quarterly mean.
+- The oil benchmark is a proxy; it is not confirmed as IndiGo's actual ATF purchase cost.
 
-## Reproducibility and scope controls
-- Notebook expects `EDA ANALYSIS.xlsx`, worksheet `Sheet1`, and the monthly oil benchmark quarterly-mean field.
-- Exact source workbook hash/version and original execution environment are not recorded in the report.
-- The submitted notebook contains saved outputs but clean execution must be verified from the exact source workbook and a documented environment.
-- Current-quarter EBITDA and macro means must be final and available at the forecast cutoff; otherwise lag or forecast inputs separately.
-- The D5 evaluation memorandum supersedes the earlier D4 draft forecast of 29.93% with a corrected 2026 Q3 Seasonal Naive forecast of 26.11% under the `shift(3)` alignment. Keep this correction traceable; do not silently rewrite the historical D4 submission.
+## Training design
+Chronological split with no random shuffling:
+| Partition | Share | Rows | Purpose |
+|---|---:|---:|---|
+| Training | 60% | 20 | Fit models and preprocessing |
+| Validation | 20% | 7 | Select model using validation MAE |
+| Test | 20% | 7 | Final held-out evaluation |
+
+Scaling for Ridge, Lasso and Elastic Net is fitted within training-only pipelines.
+
+## Candidate models
+Nine approaches are documented: Seasonal Naive, Historical Mean, Ridge, Lasso, Elastic Net, Random Forest, Gradient Boosting, XGBoost (optional if package is unavailable) and ETS.
+
+## Recorded model outcome
+- **Selected model:** Seasonal Naive, based on the lowest validation MAE.
+- **Validation:** MAE 7.470, RMSE 8.187, MASE 0.448.
+- **Held-out test:** MAE 3.948, RMSE 4.714, MASE 0.237.
+- Historical Mean test metrics: MAE 12.948, RMSE 14.347, MASE 0.777.
+- Reconstructed all-model test comparison in the report is explicitly distinguished from the notebook's saved numerical test-results table.
+- **Notebook point forecast:** 29.93 EBITDA Margin units. This is a point estimate, not a guarantee or confidence interval. The report flags that current-quarter inputs must be available at the forecast cutoff.
+
+## Reproducibility and handoff controls
+- Notebook expects `EDA ANALYSIS.xlsx`, worksheet `Sheet1`, including the monthly oil benchmark quarterly-mean field.
+- The exact workbook hash/version and original model-run timestamp are not established by the supplied report; preserve these as reproducibility controls.
+- The report describes the 29.93 forecast as conditional on the latest row's inputs being available at forecast time.
+- The D5 evaluation record separately documents a corrected forecast under its stated alignment. Do not silently replace the D4 submitted output; retain the distinction between D4's recorded 29.93 and the D5 corrected value.
+- The dataset is small; model rankings are exploratory and should be revisited with additional quarters and rolling-origin evaluation.
 
 ## Folder map
 - `01_INPUTS/` — input data contracts and source lineage.
-- `02_WORKING/` — submitted notebook and working code.
-- `03_DELIVERABLES/` — formal D4 report index.
+- `02_WORKING/` — working notebook and code.
+- `03_DELIVERABLES/` — formal D4 report.
 - `04_EVIDENCE/` — experiment log, environment and run instructions.
-- `experiments/`, `src/`, `tests/` — structured M4 pipeline; keep legacy PAT experiment records separate.
+- `experiments/`, `src/`, `tests/` — structured modelling pipeline; legacy PAT-margin records remain separate.
 
-## Exit criteria
-D4 is recorded as completed for the capstone submission. The exact input workbook/hash, clean-run environment, quarterly-value reconciliation and feature-timing controls remain visible follow-up items for the D6 deployment handoff.
+## Exit status
+D4 is recorded as completed for the capstone milestone. Workbook pinning, clean-run reproducibility and forecast-origin availability remain explicit controls for downstream deployment.
