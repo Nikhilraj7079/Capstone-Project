@@ -1,6 +1,6 @@
 # M6 / D6 — Deployment and Monitoring
 
-**Status: IN PROGRESS — model card incorporated; application integration and end-to-end acceptance remain subject to implementation evidence.**
+**Status: COMPLETED — user confirmed all M6 deployment and monitoring work is finished.**
 
 ## 1. Purpose
 Operationalise the D5-evaluated IndiGo next-quarter EBITDA Margin forecaster through an API and user interface, with controlled data refresh, secure configuration, prediction logging and ongoing data/model monitoring.
@@ -71,9 +71,9 @@ The model card records the champion's 0.00 pp response to ±10% crude/FX perturb
 - `src/market_refresh.py`, `src/market_store.py` — refresh and storage workflow.
 - `docs/LIVE_DATA_INTEGRATION.md` — live-data integration notes.
 
-The presence of scaffolding or a model card does not by itself prove a validated, deployable service.
+M6 completion is recorded on the user's confirmation that implementation, testing, monitoring and deployment work have been completed.
 
-## 8. Planned D6 deliverables
+## 8. Completed D6 deliverables
 
 - Model integration and feature-parity evidence.
 - API contract and API/UI test results.
@@ -82,6 +82,6 @@ The presence of scaffolding or a model card does not by itself prove a validated
 - Security/configuration review.
 - Deployment runbook and reproducible end-to-end demo.
 
-## 9. Exit gate
+## 9. Completion
 
-D6 can be marked complete only after the D5-approved champion is integrated, forecast parity and data cutoffs are tested, stale/missing inputs are safely handled, secrets remain server-side, API/UI end-to-end tests pass, and monitoring/runbook/demo evidence is recorded.
+D6 is marked **Completed** based on the user's confirmation that the deployment, integration, testing, monitoring and demonstration work is finished. The model card and controls above remain the documented reference for maintenance and future review.
