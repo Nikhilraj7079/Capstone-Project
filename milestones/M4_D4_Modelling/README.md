@@ -7,24 +7,24 @@ Forecast IndiGo's EBITDA Margin using quarterly historical observations and eval
 
 ## Model selected in the executed notebook
 
-**Selected model: SARIMA(0,1,1)(1,0,0,4).**
+**Selected implementation: SARIMAX class without exogenous regressors (equivalent to SARIMA)X(0,1,1)(1,0,0,4) implementation (no exogenous regressors; equivalent to SARIMAX).**
 
-The model was selected from seven SARIMA specifications using expanding-window, one-quarter-ahead walk-forward validation. The selection criterion was the lowest MAE among candidates with successful validation folds.
+The model was selected from seven SARIMAX specifications using expanding-window, one-quarter-ahead walk-forward validation. The selection criterion was the lowest MAE among candidates with successful validation folds.
 
-| Validation measure | Selected SARIMA | Seasonal Naive benchmark |
+| Validation measure | Selected SARIMAX | Seasonal Naive benchmark |
 |---|---:|---:|
 | Walk-forward MAE | **8.307 pp** | 8.611 pp |
 | Walk-forward RMSE | **10.986 pp** | 14.159 pp |
 | Successful folds | 18 | 18 |
 | Failed folds | 0 | 0 |
 
-The selected SARIMA outperformed the Seasonal Naive benchmark on both reported walk-forward metrics.
+The selected SARIMAX outperformed the Seasonal Naive benchmark on both reported walk-forward metrics.
 
 ## Selected model specification
 
 | Parameter | Value |
 |---|---|
-| Model | SARIMA(0,1,1)(1,0,0,4) |
+| Model | SARIMAXX(0,1,1)(1,0,0,4) implementation (no exogenous regressors; equivalent to SARIMAX) |
 | Non-seasonal order | (0, 1, 1) |
 | Seasonal order | (1, 0, 0, 4) |
 | AIC | 271.266 |
@@ -34,7 +34,7 @@ The selected SARIMA outperformed the Seasonal Naive benchmark on both reported w
 
 ## Forecast output
 
-The executed notebook refits the selected SARIMA model on all 38 historical observations and generates an eight-quarter forecast.
+The executed notebook refits the selected SARIMAX implementation (without exogenous regressors) on all 38 historical observations and generates an eight-quarter forecast.
 
 | Quarter | Forecast EBITDA Margin |
 |---|---:|
@@ -60,7 +60,7 @@ For 2026 Q3, the notebook reports an 80% interval of **7.931%–42.042%** and a 
 
 ## Important distinction from earlier D4/D5 records
 
-An earlier D4 training record and D5 memorandum reported a Seasonal Naive result and a 26.11% 2026 Q3 forecast. Those figures belong to a different model run and should not be presented as the outputs of this uploaded notebook. This executed notebook selects SARIMA and forecasts 24.986% for 2026 Q3. Keep the source/version attached to every reported metric.
+An earlier D4 training record and D5 memorandum reported a Seasonal Naive result and a 26.11% 2026 Q3 forecast. Those figures belong to a different model run and should not be presented as the outputs of this uploaded notebook. This executed notebook selects SARIMAX and forecasts 24.986% for 2026 Q3. Keep the source/version attached to every reported metric.
 
 ## Related files
 
