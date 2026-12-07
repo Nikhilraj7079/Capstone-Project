@@ -8,9 +8,9 @@ Train and compare forecasting approaches for IndiGo's next-quarter **EBITDA Marg
 ## Latest D4 artifacts
 - **Expanded report:** `ANCP_T##_D4_Expanded_Model_Training_Report(3).pdf`.
 - **Updated training notebook:** `ML_Model_Training(8).ipynb`.
-- **D3 EDA workbook handoff:** `01_INPUTS/EDA ANALYSIS(8).xlsx`.
-- **D3 EDA executed notebook:** `01_INPUTS/ANCP_T##_D3_EDA_New_Dataset_EXECUTED(3).ipynb`.
-- The EDA notebook's input reference was updated to `EDA ANALYSIS(8).xlsx` and its cells were executed against that workbook before committing.
+- **D3 EDA workbook received:** `EDA ANALYSIS(8).xlsx` (conversation attachment; GitHub handoff metadata committed, binary workbook not uploaded).
+- **D3 EDA executed notebook received:** `ANCP_T##_D3_EDA_New_Dataset_EXECUTED(3).ipynb` (conversation attachment; refreshed execution verified; binary notebook not uploaded).
+- A refreshed copy of the EDA notebook was created and executed against `EDA ANALYSIS(8).xlsx`. The source attachments remain in this conversation; only the handoff record, dataset profile and integrity fingerprints are committed to GitHub.
 
 ## D3 dataset handoff — added 7-Dec-2026
 The workbook `EDA ANALYSIS(8).xlsx`, worksheet `Sheet1`, contains 38 quarterly observations and 9 columns: Year, calendar quarter, PAT Margin, EBITDA Margin, USD/INR quarterly mean, CPI inflation quarterly mean, WPI inflation quarterly mean, daily oil benchmark quarterly mean and monthly oil benchmark quarterly mean.
@@ -68,7 +68,7 @@ Nine approaches are documented: Seasonal Naive, Historical Mean, Ridge, Lasso, E
 - Small sample size limits model reliability; use chronological validation and rolling-origin backtesting.
 
 ## Folder map
-- `01_INPUTS/` — D3 EDA handoff workbook, executed notebook and data lineage note.
+- `01_INPUTS/` — D3 EDA handoff metadata and data lineage note. Original XLSX/IPYNB attachments are not binary files in the repository.
 - `02_WORKING/` — D4 training notebook and code.
 - `03_DELIVERABLES/` — formal D4 report.
 - `04_EVIDENCE/` — experiment log, environment and run instructions.
