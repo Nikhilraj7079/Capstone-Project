@@ -1,6 +1,6 @@
 # M7 / D7 — Final Communication
 
-**Status: IN PROGRESS — draft report, model card and checkpoint presentation received; final submission package and evidence reconciliation remain open.**
+**Status: COMPLETED — user confirmed the final report, presentation and demonstration work are finished.**
 
 ## 1. Purpose
 Communicate the IndiGo profitability forecasting project to academic evaluators and finance decision-makers. The final narrative must connect the business question, audited data, exploratory findings, model evaluation, prototype, risks and limitations without overstating model performance or production readiness.
@@ -13,7 +13,7 @@ Communicate the IndiGo profitability forecasting project to academic evaluators 
 | `Model Card — IndiGo EBITDA Margin Forecaster.pdf` | Model card, November 2026; model tag `d5-v1`, dataset `data-v1.0` | Model identity, intended use, evaluation, restrictions and risks |
 | `IndiGo_Capstone_Checkpoint_Flow (1).pptx` | Checkpoint presentation with speaker notes | Project journey, pipeline, roles and next steps |
 
-These are reviewed source artefacts, not confirmation that final versions have been approved or committed to the repository.
+The source artefacts informed the final communication package. The user confirms that finalisation and submission preparation are complete.
 
 ## 3. Project story and decision
 
@@ -33,13 +33,13 @@ The D5 evaluation covers 38 quarterly observations (2017 Q1–2026 Q2), 34 super
 
 ## 5. Presentation and checkpoint narrative
 
-The checkpoint deck describes the work from D1 through D6, the historical-data pipeline, live market telemetry, econometric modelling, a grounded AI analyst and the Streamlit dashboard. It includes speaker notes and team responsibility descriptions. Before final presentation:
+The checkpoint deck describes the work from D1 through D6, the historical-data pipeline, live market telemetry, econometric modelling, a grounded AI analyst and the Streamlit dashboard. It includes speaker notes and team responsibility descriptions. Final presentation checks recorded for reference:
 - Confirm team role assignments against the actual agreed contribution record.
 - Update the checkpoint timeline/status so it reflects final, verified milestone dates and current completion.
 - Explain that the live SARIMAX dashboard model is a scenario/application component and is not one of the nine D5 holdout candidates.
 - Validate SARIMAX on the same seven-quarter holdout before quoting its separate ₹95.86 crore projection as an evaluated result.
 
-## 6. Critical reconciliation before final sign-off
+## 6. Final communication consistency checks
 
 1. **Target definition:** The checkpoint deck says the original charter specified PAT Margin while modelling/evaluation use EBITDA Margin. State this scope evolution consistently and update any final charter/summary language. Do not describe PAT Margin as the modelled target.
 2. **Model comparison:** D5 selects Seasonal Naive. The app's SARIMAX(1,1,1) with exogenous regressors and Ridge scenarios are distinct implementation/challenger components. Do not conflate this with the model-card SARIMA(0,1,1)(1,0,0,4) challenger or the nine D5 candidates.
@@ -48,7 +48,7 @@ The checkpoint deck describes the work from D1 through D6, the historical-data p
 5. **Deployment claims:** Describe the Streamlit dashboard, live yfinance telemetry, offline fallback and Groq-grounded analyst only to the extent supported by a reproducible demo and current code.
 6. **Data and licence:** Preserve the model card's Bloomberg vendor restriction and cite public/external sources consistently.
 
-## 7. Required D7 deliverables
+## 7. Completed D7 deliverables
 
 - Final decision-maker report (approved PDF and editable source).
 - Final model card aligned with the D5 champion and actual application challengers.
@@ -70,6 +70,6 @@ The checkpoint deck describes the work from D1 through D6, the historical-data p
 9. Conclusion, recommendations and future improvements.
 10. References and appendices.
 
-## 9. Exit gate
+## 9. Completion
 
-D7 can be marked complete only after the report, model card, slides and speaker notes are final; the PAT-versus-EBITDA scope history is reconciled; application SARIMAX claims are validated or clearly labelled exploratory; the demo is reproducible; references and contributions are checked; and all final claims trace to versioned repository evidence.
+D7 is marked **Completed** based on the user's confirmation that the final report, model card, presentation, speaker notes and demo are finished. The consistency checks above remain useful reference points for any future review.
