@@ -1,18 +1,27 @@
 # M4 / D4 — Model Training: Milestone Control
 
-**Status: COMPLETED — latest D4 report and notebook received 7-Dec-2026.**
+**Status: COMPLETED — D3 EDA dataset and executed notebook incorporated into M4 input evidence.**
 
 ## Purpose and target
 Train and compare forecasting baselines and candidate models for IndiGo's next-quarter EBITDA Margin. The notebook target is `Target_Next_Q_EBITDA`, created by shifting EBITDA Margin forward one quarter. PAT Margin is not the target.
 
-## Latest D4 source artifacts
-- Report: `ANCP_T##_D4_Expanded_Model_Training_Report(3).pdf` (5 pages).
-- Notebook: `ML_Model_Training(8).ipynb`.
+## D3 EDA handoff files added
+- Workbook: `01_INPUTS/EDA ANALYSIS(8).xlsx`, worksheet `Sheet1`.
+- Executed EDA notebook: `01_INPUTS/ANCP_T##_D3_EDA_New_Dataset_EXECUTED(3).ipynb`.
+- The notebook's source path was changed from the earlier `EDA ANALYSIS(5).xlsx` reference to `EDA ANALYSIS(8).xlsx`, and it was executed against the supplied workbook.
 
-## Data and feature design
-- 38 raw quarterly observations (2017 Q1–2026 Q2); 34 usable supervised rows.
-- Ten features covering current/lagged EBITDA, two-quarter EBITDA rolling average, current/lagged USD-INR, current/lagged monthly oil benchmark quarterly mean, two-quarter oil rolling average, CPI and WPI.
-- The oil benchmark is a proxy and must not be represented as IndiGo's actual ATF cost without source confirmation.
+## Verified dataset profile
+- 38 rows × 9 source columns; 38 quarterly observations from 2017 Q1 to 2026 Q2.
+- No missing cells, exact duplicate rows or duplicate year-quarter keys.
+- EDA analysis panel: 38 × 8, excluding PAT Margin from the EBITDA-focused outcome analysis.
+- EBITDA Margin: mean 12.306%, median 15.000%, standard deviation 14.255 percentage points, minimum −36.667%, maximum 29.933%.
+- Available indicators: USD/INR, CPI, WPI, daily oil benchmark quarterly mean and monthly oil benchmark quarterly mean.
+- Oil benchmark identity/units are not specified in the workbook; treat as a proxy, not confirmed actual ATF cost.
+
+## D4 modelling data and feature design
+- 38 raw quarterly observations; 34 usable supervised rows after target shifting and lag/rolling features.
+- Ten features: current EBITDA Margin, EBITDA lag 1, two-quarter EBITDA rolling average, current/lagged USD-INR, current/lagged monthly oil benchmark mean, two-quarter oil rolling average, CPI and WPI.
+- Do not assume that the EDA's full source schema is identical to the D4 model feature matrix; the training notebook defines the actual feature set.
 
 ## Chronological training design
 | Set | Rows | Share |
@@ -28,15 +37,13 @@ Nine approaches are documented: Seasonal Naive, Historical Mean, Ridge, Lasso, E
 
 Seasonal Naive is selected with validation MAE 7.470, RMSE 8.187 and MASE 0.448. Its saved test metrics are MAE 3.948, RMSE 4.714 and MASE 0.237. Historical Mean test metrics are MAE 12.948, RMSE 14.347 and MASE 0.777.
 
-The notebook records a next-quarter point forecast of 29.93 EBITDA Margin units. This is conditional on the latest row's inputs being available at the forecast cutoff and is not a confidence interval or guarantee.
+The D4 notebook records a next-quarter point forecast of 29.93 EBITDA Margin units. D5 separately documents the corrected 2026 Q3 seasonal-alignment forecast of 26.11%; preserve both values with their milestone context.
 
-## Reproducibility and risk controls
-1. Notebook expects `EDA ANALYSIS.xlsx`, worksheet `Sheet1`, with the monthly oil benchmark quarterly-mean field.
-2. Record and pin the exact workbook version/hash and software environment for a clean rerun.
-3. Confirm that current-quarter EBITDA and macro inputs were published by the forecast cutoff; otherwise lag or forecast them separately.
-4. Preserve the distinction between the submitted D4 point forecast (29.93) and the separate D5 corrected forecast; do not rewrite the D4 historical output.
-5. Treat the small-sample model ranking as exploratory and extend evaluation with rolling-origin backtesting.
-6. Automated refresh, API deployment, monitoring and dashboard integration are outside the scope of this D4 notebook.
+## File integrity and reproducibility
+- Workbook SHA-256: `0c2a79065faaee48cec6393f79ff330a98a9eb20c1add3e87e8a45dd7e1c0f46`.
+- Executed EDA notebook SHA-256: `a9df89c7f7a5653005a73f24d34286b4d0199f45e850405441ed1ed3aaad12bb`.
+- Pin the D4 training notebook's own input workbook version/hash and software environment for exact reproduction.
+- Confirm forecast-origin feature publication dates and avoid look-ahead leakage.
 
-## Exit gate
-D4 is closed as a completed modelling deliverable. The reproducibility, data-vintage and forecast-timing controls above remain handoff requirements for subsequent deployment.
+## Exit status
+D4 is closed as a completed modelling deliverable. The D3 EDA handoff files are now included in the M4 inputs; retain data-vintage, feature-availability and clean-run controls for maintenance and future reproduction.
