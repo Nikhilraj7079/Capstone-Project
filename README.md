@@ -313,4 +313,3 @@ For detailed records, see the [Milestone Register](milestones/MILESTONE_REGISTER
 ---
 
 **Project repository:** [Nikhilraj7079 / Capstone-Project](https://github.com/Nikhilraj7079/Capstone-Project)  
-**Current active module:** [M6 / D6 — Deployment and Monitoring](milestones/M6_D6_Deployment_Monitoring/)
