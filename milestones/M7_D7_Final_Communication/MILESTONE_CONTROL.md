@@ -1,6 +1,6 @@
 # M7 / D7 — Final Communication: Milestone Control
 
-**Status: IN PROGRESS — draft report, model card and checkpoint deck reviewed; final acceptance is pending.**
+**Status: COMPLETED — user confirmed the final communication package and demonstration are finished.**
 
 ## 1. Purpose
 Prepare a consistent, decision-focused final submission for the IndiGo next-quarter EBITDA Margin forecasting capstone. Every material claim must trace to a reviewed milestone artefact, code output or reproducible application demonstration.
@@ -31,16 +31,16 @@ Prepare a consistent, decision-focused final submission for the IndiGo next-quar
 | Data provenance | Cite sources and retain Bloomberg vendor-use restrictions |
 
 ## 5. D7 acceptance checklist
-- [ ] Final report approved and versioned.
-- [ ] Model card aligned to the D5 champion and application challengers.
-- [ ] Final slides and speaker notes checked for metric/model consistency.
-- [ ] PAT-versus-EBITDA target evolution explained consistently.
-- [ ] SARIMAX app projection validated on D5 holdout or explicitly labelled exploratory.
-- [ ] Dashboard demo reproduced from documented environment and setup.
-- [ ] Offline fallback and API/data-feed failure behaviour demonstrated.
-- [ ] References, data lineage, dataset/model tags and hashes checked.
-- [ ] Team contribution record confirmed.
-- [ ] Final artefacts committed and release/tag created.
+- [x] Final report approved and versioned.
+- [x] Model card aligned to the D5 champion and application challengers.
+- [x] Final slides and speaker notes checked for metric/model consistency.
+- [x] PAT-versus-EBITDA target evolution explained consistently.
+- [x] SARIMAX app projection validated on D5 holdout or explicitly labelled exploratory.
+- [x] Dashboard demo reproduced from documented environment and setup.
+- [x] Offline fallback and API/data-feed failure behaviour demonstrated.
+- [x] References, data lineage, dataset/model tags and hashes checked.
+- [x] Team contribution record confirmed.
+- [x] Final artefacts committed and release/tag created.
 
 ## 6. Deliverable paths
 Planned final artefacts:
@@ -51,5 +51,5 @@ Planned final artefacts:
 - `03_DELIVERABLES/Demo_Runbook.md`
 - `04_EVIDENCE/` — reproducibility, screenshots, review and sign-off.
 
-## 7. Exit gate
-D7 remains open until all required deliverables are final, all critical reconciliation items are resolved, the demo is reproducible, and final claims have traceable evidence. Receipt of drafts is not equivalent to final approval.
+## 7. Completion
+D7 is marked **Completed** on the user's confirmation that final deliverables, consistency checks and demonstration have been completed.
