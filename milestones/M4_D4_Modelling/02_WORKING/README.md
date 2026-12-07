@@ -1,21 +1,27 @@
 # M4 — Working Files
 
-## Latest submitted D4 assignment notebook
-- **Received file:** `ML_Model_Training(5).ipynb` — received 23-Nov-2026; binary upload to this GitHub folder is pending.
-- The notebook defines next-quarter EBITDA Margin as the target, uses ten engineered features, and applies a chronological 60/20/20 split (20/7/7 rows).
-- It compares baseline, linear, tree-based and ETS approaches and selects the lowest validation-MAE model.
-- It saves a deployment artifact named `best_ebitda_model.pkl` when run successfully.
+## Executed modelling notebook supplied for D4/D5
 
-## D4 report
-The expanded five-page D4 report is indexed in [03_DELIVERABLES](../03_DELIVERABLES/README.md). The D5 memo provides a subsequent forecast-alignment correction; retain the submitted D4 report as historical evidence.
+- **Source file:** `capstone (7)(1).ipynb` — uploaded in the current project conversation.
+- **Selected model:** SARIMA(0,1,1)(1,0,0,4).
+- **Validation:** expanding-window, one-quarter-ahead walk-forward validation; 18 successful folds and zero failed folds.
+- **Walk-forward MAE:** 8.307 percentage points.
+- **Walk-forward RMSE:** 10.986 percentage points.
+- **Seasonal Naive benchmark:** MAE 8.611 pp; RMSE 14.159 pp.
+- **2026 Q3 point forecast:** 24.986%.
 
-## Reproducibility status
-The notebook expects `EDA ANALYSIS.xlsx`, worksheet `Sheet1`, with the monthly oil benchmark quarterly-mean column. The exact workbook hash/version and original execution environment are not recorded. Saved outputs can be reviewed, but a clean rerun is pending the exact workbook and environment capture.
+The notebook was inspected from its executed outputs. The code selects SARIMA using the lowest MAE among candidates with successful validation folds. Seasonal Naive is the benchmark, not the selected model in this run.
 
-## Existing structured pipeline
-- `src/d4_train.py`
-- `notebooks/D4_modeling_experiment.ipynb`
-- `tests/test_d4_train.py`
-- `requirements-d4.txt`
+## Important source/version note
 
-The structured pipeline's legacy PAT-margin experiment is separate from the current EBITDA-margin assignment and must not be mixed with D4-v1 results.
+This is a separate executed modelling run from the earlier D4 training notebook and the earlier D5 decision memorandum. Do not combine the old Seasonal Naive metrics (7.47 pp validation MAE / 3.95 pp holdout MAE) or the old 26.11% 2026 Q3 forecast with this notebook's SARIMA results.
+
+## Other D4 evidence
+
+- D3 EDA handoff: [D3 EDA handoff](../01_INPUTS/D3_EDA_HANDOFF.md).
+- D4 report index: [03_DELIVERABLES](../03_DELIVERABLES/README.md).
+- Structured legacy pipeline files remain separate from this executed SARIMA experiment.
+
+## Notebook access
+
+The uploaded notebook is available as a conversation attachment. A permanent repository-hosted notebook link is not yet available because the GitHub file-content integration available in this session cannot transfer the binary notebook attachment directly. Do not treat a guessed repository path as a working link.
