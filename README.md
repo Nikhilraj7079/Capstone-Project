@@ -120,11 +120,16 @@ These are exploratory sample results, not causal conclusions or next-quarter pre
 
 ### M5 / D5 — Model Evaluation and Validation
 
-**Purpose:** Evaluate candidate models on chronological validation and holdout data, assess forecast risk and select the approach to carry into deployment.
+**Purpose:** Determine how reliably the trained models forecast IndiGo's next-quarter EBITDA Margin, test their performance on unseen quarters, assess forecast-related business risk and select the model approach for the deployment stage.
 
-**Work completed:** Evaluated a locked seven-quarter holdout from 2024 Q3 to 2026 Q1; documented chronological split and leakage controls; compared model errors; discussed business implications of over- and under-prediction; recorded limitations and robustness recommendations.
+**Work completed:**
+- Evaluated the models using a chronological validation set and a separate, locked seven-quarter holdout covering 2024 Q3 to 2026 Q1.
+- Documented the time-based train/validation/test split and checked key leakage controls, including feature timing, training-only scaling and validation-based model selection.
+- Compared forecast errors across nine candidate models using MAE, RMSE and MASE.
+- Assessed the financial and operational implications of over-prediction and under-prediction.
+- Reviewed model robustness, forecast uncertainty, Q4 performance weakness and sensitivity to macroeconomic changes.
 
-**Decision:** Seasonal Naive is the primary one-quarter-ahead benchmark; ETS and Gradient Boosting are secondary cross-checks.
+**Model decision:** Seasonal Naive was selected as the primary one-quarter-ahead benchmark because it achieved the lowest validation MAE and the lowest reported holdout error. ETS and Gradient Boosting were retained as secondary comparison models. Seasonal Naive repeats the corresponding quarter from the previous year, making it a transparent benchmark; however, it does not directly respond to changes in fuel prices, exchange rates or inflation.
 
 | Selected-model metric | Result |
 |---|---:|
@@ -133,11 +138,13 @@ These are exploratory sample results, not causal conclusions or next-quarter pre
 | Holdout test RMSE | 4.71 percentage points |
 | Holdout test MASE | 0.24 |
 
-The D5 memorandum records a corrected 2026 Q3 point forecast of 26.11%, replacing the earlier D4 draft value of 29.93%. Its empirical range of approximately 16.9%–35.4% is a risk buffer, not a model-native confidence interval.
+**Forecast outcome:** The D5 memorandum records a corrected 2026 Q3 EBITDA Margin point forecast of **26.11%**. This replaces the earlier D4 draft of 29.93%, which the D5 memorandum identifies as a seasonal-alignment error. The approximate **16.9%–35.4%** range is an empirical risk buffer (±9.24 percentage points), not a model-generated confidence interval or guarantee.
 
-**Limitations:** Only seven test quarters are available, so rankings are provisional. Seasonal Naive does not directly respond to macroeconomic shocks. Rolling-origin backtesting is recommended before production use.
+**Business interpretation:** Forecast errors can affect capacity, liquidity and fuel/foreign-exchange risk decisions. Over-predicting profitability may lead to excessive commitments or insufficient risk protection, while under-predicting may encourage unnecessary hedging or overly cautious operating decisions. The D5 memorandum translates the observed errors into indicative financial exposure; these estimates depend on the revenue assumptions used.
 
-**Status: Completed as a submitted evaluation deliverable, with limitations documented.**  
+**Limitations and deployment implications:** The holdout contains only seven quarters, so model rankings should be treated as provisional. Seasonal Naive is not macro-sensitive, the crude benchmark is only a proxy for IndiGo's actual ATF cost, and the empirical risk range is not a statistical prediction interval. The report recommends extending validation with rolling-origin backtesting and maintaining strict forecast-time data-availability controls before production use.
+
+**Status: Completed as an evaluation and validation deliverable, with limitations documented.**  
 **Module workspace:** [M5 — Model Evaluation](milestones/M5_D5_Model_Evaluation/)
 
 ### M6 / D6 — Deployment and Monitoring
