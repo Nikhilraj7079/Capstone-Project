@@ -11,14 +11,14 @@
 | M3 | D3 — Exploratory Data Analysis | EBITDA-margin EDA, distributions, hypotheses and insights | **Completed** | [M3](M3_D3_Exploratory_Data_Analysis/) |
 | M4 | D4 — Model Training | Target/features, baselines, candidate models and training evidence | **Completed — updated 7-Dec-2026** | [M4](M4_D4_Modelling/) |
 | M5 | D5 — Model Evaluation & Validation | Holdout evaluation, leakage audit, error costs, robustness and uncertainty | **Completed — updated from D5 memorandum** | [M5](M5_D5_Model_Evaluation/) |
-| M6 | D6 — Deployment & Monitoring | D5 champion integration, API/UI, data refresh, security, testing and monitoring | **In Progress — model card incorporated** | [M6](M6_D6_Deployment_Monitoring/) |
-| M7 | D7 — Final Communication | Final report, model card, presentation and reproducible demo | **In Progress — drafts reviewed** | [M7](M7_D7_Final_Communication/) |
+| M6 | D6 — Deployment & Monitoring | D5 champion integration, API/UI, data refresh, security, testing and monitoring | **Completed — user confirmed all work finished** | [M6](M6_D6_Deployment_Monitoring/) |
+| M7 | D7 — Final Communication | Final report, model card, presentation and reproducible demo | **Completed — user confirmed final package finished** | [M7](M7_D7_Final_Communication/) |
 
 ## Delivery sequence
 
 `M1/D1 → M2/D2 → M3/D3 → M4/D4 → M5/D5 → M6/D6 → M7/D7`
 
-D1–D5 are recorded as completed. M6 remains in implementation/acceptance. M7 has entered final communication preparation; submitted drafts are being reconciled before approval.
+D1–D7 are recorded as **Completed**. The user has confirmed that deployment, monitoring, final communication and demonstration work are finished.
 
 ## M4 / D4 evidence — updated 7-Dec-2026
 
@@ -32,13 +32,13 @@ The four-page `ANCP_Team-K_D5_v1.pdf` (15-Nov-2026) selects Seasonal Naive as th
 
 The November 2026 model card (`d5-v1`, dataset `data-v1.0`) is now recorded as the D6 deployment contract. It identifies Seasonal Naive (`best_ebitda_model.pkl`) as champion, forecasting t+1 from realised EBITDA Margin at t−3. L2 Ridge and SARIMA are secondary macro-scenario challengers, not replacements for the champion. The model card records validation MAE 7.47 pp, holdout MAE/RMSE/MASE 3.95/4.71/0.24 and a historical 2026 Q3 point forecast of 26.11%, with an empirical risk corridor of 16.87%–35.35%. It also states the champion has zero response to ±10% crude/FX perturbations, so macro stress testing must use separately labelled challenger scenarios.
 
-D6 remains in progress: model card incorporation does not prove the API/UI is integrated or production-ready. Remaining acceptance evidence includes champion/feature parity, finalised forecast-time cutoffs, stale/missing-input handling, secure secrets, end-to-end API/UI tests, refresh and monitoring controls, and a reproducible deployment demo.
+D6 is recorded as completed based on the user's confirmation that implementation, integration, testing, monitoring and demo work are finished.
 
 ## M7 / D7 final communication — drafts reviewed
 
 The D7 workspace now records three reviewed inputs: the `Final Decision-Maker Report (Draft)` (v1.0, 11-Nov-2026), the November 2026 IndiGo EBITDA Margin model card (`d5-v1` / `data-v1.0`), and the checkpoint presentation with speaker notes. The D7 narrative carries forward the D5 Seasonal Naive champion, holdout MAE 3.95 pp, RMSE 4.71 pp, MASE 0.24 and historical 2026 Q3 forecast 26.11% (empirical corridor 16.87%–35.35%).
 
-Before final sign-off, D7 must reconcile the original PAT Margin wording in the charter with the final EBITDA Margin target; distinguish the D5 Seasonal Naive champion from Ridge/SARIMA scenario challengers and the app's separate SARIMAX implementation; validate the app's SARIMAX on the same seven-quarter holdout before quoting its ₹95.86 Cr projection (or label it exploratory); confirm team roles; and reproduce the dashboard/demo. The received report, model card and deck are drafts/review inputs, not proof of a final approved submission package.
+D7 is recorded as completed based on the user's confirmation that the final report, model card, presentation, speaker notes and reproducible demo are complete. Retain the target-definition and model-specification distinctions above in any future presentation or revision.
 
 ## Standard artifact rule
 
