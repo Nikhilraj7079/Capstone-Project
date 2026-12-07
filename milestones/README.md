@@ -22,7 +22,7 @@ D1–D7 are recorded as **Completed**. The user has confirmed that deployment, m
 
 ## M4 / D4 evidence — updated 7-Dec-2026
 
-The latest five-page expanded report and matching updated notebook use 38 raw quarterly observations (2017 Q1–2026 Q2), 34 usable supervised rows, ten features and a chronological 20/7/7 train-validation-test split. Nine candidate approaches are compared. Seasonal Naive is selected using validation MAE 7.470; saved test MAE/RMSE/MASE are 3.948/4.714/0.237. The notebook's 29.93 point forecast is retained as the D4 submission output and distinguished from D5's corrected seasonal-alignment forecast.
+The latest five-page expanded report and matching updated notebook use 38 raw quarterly observations (2017 Q1–2026 Q2), 34 usable supervised rows, ten features and a chronological 20/7/7 train-validation-test split. On 7-Dec-2026, the refreshed D3 handoff was added to M4: workbook `EDA ANALYSIS(8).xlsx` (Sheet1, 38 rows × 9 source columns, no missing cells or duplicate rows) and the executed EDA notebook with its input path updated to that workbook. The EDA analysis panel contains 38 × 8 fields and excludes PAT Margin from the EBITDA-focused outcome analysis. SHA-256 fingerprints and the verified profile are recorded in the M4 README and control file. Nine candidate approaches are compared. Seasonal Naive is selected using validation MAE 7.470; saved test MAE/RMSE/MASE are 3.948/4.714/0.237. The notebook's 29.93 point forecast is retained as the D4 submission output and distinguished from D5's corrected seasonal-alignment forecast.
 
 ## M5 / D5 evidence — updated from the submitted memorandum
 
