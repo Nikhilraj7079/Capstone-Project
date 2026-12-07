@@ -5,7 +5,7 @@
 
 ## Files supplied
 - `EDA ANALYSIS(8).xlsx` — worksheet `Sheet1`.
-- `ANCP_T##_D3_EDA_New_Dataset_EXECUTED(3).ipynb` — executed D3 EDA notebook; its workbook reference was refreshed from `EDA ANALYSIS(5).xlsx` to `EDA ANALYSIS(8).xlsx` and the notebook was executed against the new workbook.
+- `ANCP_T##_D3_EDA_New_Dataset_EXECUTED_UPDATED.ipynb` — refreshed D3 EDA notebook; its workbook reference was changed from `EDA ANALYSIS(5).xlsx` to `EDA ANALYSIS(8).xlsx`, then successfully executed with zero cell errors. The refreshed notebook is attached to this conversation as a downloadable file; it is not a binary GitHub commit.
 
 ## Verified workbook profile
 - 38 rows × 9 columns.
@@ -28,7 +28,7 @@ The notebook deliberately selects 8 columns for EBITDA-focused analysis: Year, q
 
 ## Integrity fingerprints
 - Workbook SHA-256: `0c2a79065faaee48cec6393f79ff330a98a9eb20c1add3e87e8a45dd7e1c0f46`.
-- Refreshed executed notebook SHA-256: `a9df89c7f7a5653005a73f24d34286b4d0199f45e850405441ed1ed3aaad12bb`.
+- Refreshed executed notebook SHA-256: `2ef3fdd55450f9c9bdb6aef2727a7e6facd2a782662790c7542706e6b5dc157f`.
 
 ## Modelling handoff cautions
 1. The workbook does not specify the exact oil benchmark identity or units; treat both oil series as supplied proxies, not confirmed IndiGo ATF purchase costs.
@@ -37,4 +37,4 @@ The notebook deliberately selects 8 columns for EBITDA-focused analysis: Year, q
 4. Preserve chronological ordering, avoid random shuffling, and ensure each feature was available at the forecast origin.
 5. D4's existing 38 raw observations / 34 supervised rows / 20-7-7 chronological split and submitted model results remain the D4 training record unless the D4 model notebook is separately rerun on a changed modelling input.
 
-**Storage note:** This handoff record and the dataset profile are committed in M4 documentation. The original uploaded XLSX and refreshed executed IPYNB remain attached to this ChatGPT conversation; they are not represented as binary GitHub repository uploads by this record.
+**Storage note:** This handoff record and dataset profile are committed in M4 documentation. The uploaded XLSX and refreshed executed IPYNB remain conversation files; they are not binary GitHub repository uploads.
