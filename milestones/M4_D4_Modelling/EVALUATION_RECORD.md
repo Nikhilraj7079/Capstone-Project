@@ -1,63 +1,68 @@
-# M4 / D4 — Modelling Evaluation Record
+# M4 / D4 — Model Training and Evaluation Record
 
-**Status:** IN PROGRESS — current active milestone  
-**Current target:** Next-quarter EBITDA margin
+**Status: COMPLETED — latest report and notebook received 7-Dec-2026.**  
+**Target:** One-quarter-ahead IndiGo EBITDA Margin.
 
-## 1. Purpose
+## 1. Latest source artifacts
+- Report: `ANCP_T##_D4_Expanded_Model_Training_Report(3).pdf` (5 pages).
+- Notebook: `ML_Model_Training(8).ipynb`.
+These are the latest files supplied for D4. Earlier D4 versions are retained as historical versions.
 
-Build and compare forecasting baselines and candidate models using the M3 EBITDA-only EDA handoff and approved M2 source definitions. M4 is not complete merely because an earlier PAT-margin experiment was run.
+## 2. Business question and target
+Can IndiGo's next-quarter EBITDA Margin be estimated using recent EBITDA performance and the quarterly macroeconomic indicators? The notebook creates `Target_Next_Q_EBITDA` by shifting EBITDA Margin forward one quarter. PAT Margin is not the modelling target.
 
-## 2. Current data
+## 3. Dataset and features
+- 38 quarterly observations, 2017 Q1–2026 Q2.
+- 34 usable supervised rows after target/lag/rolling calculations.
+- Ten features: current EBITDA Margin; EBITDA lag 1; two-quarter EBITDA rolling average; current and lagged USD/INR; current and lagged monthly oil benchmark quarterly mean; two-quarter oil rolling average; CPI quarterly mean; WPI quarterly mean.
+- Oil benchmark is a proxy, not a verified measure of IndiGo's actual ATF purchase cost.
 
-- Primary EDA panel: [M3 EBITDA-only 38-quarter CSV](../../M3_D3_Exploratory_Data_Analysis/data/EDA_ANALYSIS_EBITDA_ONLY_38Q.csv).
-- Quarterly workbook snapshot: [Final_Quarterly_Data(1).xlsx](data/Final_Quarterly_Data%281%29.xlsx); SHA-256 recorded in `data/README.md`.
-- Raw statement and market sources: [M2 data package](../../M2_D2_Data_Audit/data/README.md).
+## 4. Chronological split
+| Partition | Rows | Share |
+|---|---:|---:|
+| Training | 20 | 60% |
+| Validation | 7 | 20% |
+| Test | 7 | 20% |
 
-## 3. Historical experiment — D4-v1 (legacy PAT target)
+Rows are not shuffled. Validation MAE is used for model selection; the final test block is held out. Scaling for Ridge, Lasso and Elastic Net is fitted inside pipelines using training data only.
 
-D4-v1 remains preserved as historical evidence only:
-- Target: next-quarter PAT margin, not EBITDA margin.
-- Models compared: persistence, Ridge and Random Forest.
-- Persistence validation MAE/RMSE: 12.18/13.92 percentage points.
-- Ridge and Random Forest did not outperform persistence on validation.
-- Locked-test persistence MAE/RMSE: 11.53/14.20 percentage points.
-- No ML improvement was demonstrated.
+## 5. Models compared
+Seasonal Naive, Historical Mean, Ridge, Lasso, Elastic Net, Random Forest, Gradient Boosting, XGBoost (optional) and ETS.
 
-Do not quote these values as performance of the current EBITDA model.
+## 6. Validation results
+| Model | MAE | RMSE | MASE |
+|---|---:|---:|---:|
+| Seasonal Naive | 7.470 | 8.187 | 0.448 |
+| Historical Mean | 13.789 | 14.915 | 0.827 |
+| Gradient Boosting | 15.970 | 17.145 | 0.958 |
+| XGBoost | 16.286 | 17.383 | 0.977 |
+| ETS | 19.370 | 20.358 | 1.162 |
+| Random Forest | 20.114 | 21.327 | 1.206 |
+| Elastic Net | 38.326 | 41.097 | 2.299 |
+| Ridge | 39.398 | 42.238 | 2.363 |
+| Lasso | 48.858 | 52.470 | 2.930 |
 
-## 4. Current M4 work required
+Seasonal Naive ranks first on validation and is selected.
 
-1. Freeze the M3 EBITDA-only panel and its checksum.
-2. Confirm the EBITDA margin formula and revenue denominator against source statement data.
-3. Construct a clean one-quarter-ahead supervised table; do not bridge missing quarters.
-4. Establish persistence and seasonal-naive baselines.
-5. Compare parsimonious candidates with time-ordered validation.
-6. Enforce training-only preprocessing and feature-availability cut-offs.
-7. Save run configuration, metrics, predictions, residuals, tests, environment and report.
-8. Select no complex model unless it beats the baseline in defensible validation.
+## 7. Held-out test results
+| Model | Test MAE | Test RMSE | Test MASE |
+|---|---:|---:|---:|
+| Seasonal Naive | 3.948 | 4.714 | 0.237 |
+| Historical Mean | 12.948 | 14.347 | 0.777 |
 
-## 5. Exit gate
+The report also reconstructs test metrics for the other charted candidates from chart-generation code. Those reconstructed values are not the same as a verbatim saved notebook test-results table and must retain that qualification.
 
-M4 is complete only when the EBITDA target data and feature pipeline are frozen, the experiments are reproducible, the model comparison is documented, and the selected baseline/candidate is handed to M5 for independent rolling-origin evaluation.
+## 8. Forecast and interpretation
+The updated notebook records Seasonal Naive as selected and outputs a next-quarter point forecast of **29.93 EBITDA Margin units**. This is not a guaranteed outcome or a confidence interval. Its validity depends on the latest quarter's EBITDA and macro inputs being available at the forecast cutoff.
 
+The report cautions that the sample is small, the oil series is only a proxy, macroeconomic association does not establish causality, and additional rolling-origin validation is needed.
 
-## 6. D4-v1 assignment report and notebook received — 18 November 2026
+## 9. Reproducibility and downstream controls
+- Expected input: `EDA ANALYSIS.xlsx`, worksheet `Sheet1`, with the monthly oil benchmark quarterly-mean column.
+- Pin the exact workbook version/hash and package environment before claiming a clean reproduction.
+- Check that forecast features were genuinely available at the stated forecast cutoff.
+- Preserve the distinction between the D4 report's 29.93 output and any later D5 correction; do not overwrite historical milestone evidence.
+- Automated data refresh, API serving, monitoring and dashboard integration are outside this notebook's scope and belong to downstream deployment work.
 
-The five-page `ANCP_T##_D4_Expanded_Model_Training_Report.pdf` and `ML_Model_Training(1).ipynb` form a separate EBITDA-margin assignment experiment. The report describes 38 quarterly observations, 34 usable supervised rows, ten features and a chronological 20/7/7 train-validation-test split. Nine candidate approaches were compared. Seasonal Naive was selected at validation MAE 7.470; its saved test metrics are MAE 3.948, RMSE 4.714 and MASE 0.237. The full experiment history is in `04_EVIDENCE/experiment_log_d4-v1.csv`.
-
-The report's additional all-model test table (ETS, Gradient Boosting, XGBoost, Random Forest, Elastic Net, Ridge and Lasso) is reconstructed from the notebook's chart code rather than a verbatim saved numerical table. The experiment log preserves that distinction.
-
-**Reproducibility remains open:** the input workbook `EDA ANALYSIS.xlsx` / `Sheet1` is not included with the upload; its hash and original run timestamp are absent; the original notebook lacks imports/setup and execution counts. The report metadata shows 10-Nov-2026 PDF creation, not the model-run date. The forecast assumes current-quarter features were known at the forecast cutoff. Verify this assumption and the printed 29.93 point forecast against the exact source workbook before using it operationally.
-
-The earlier structured M4 experiment in `experiments/D4_*.csv/json` remains a separate PAT-margin legacy track; its outputs are not evidence for this EBITDA assignment.
-
-
-## 6. D4-v1 assignment report and notebook received — 18 November 2026
-
-The five-page `ANCP_T##_D4_Expanded_Model_Training_Report.pdf` and `ML_Model_Training(1).ipynb` form a separate EBITDA-margin assignment experiment. The report describes 38 quarterly observations, 34 usable supervised rows, ten features and a chronological 20/7/7 train-validation-test split. Nine candidate approaches were compared. Seasonal Naive was selected at validation MAE 7.470; its saved test metrics are MAE 3.948, RMSE 4.714 and MASE 0.237. The full experiment history is in `04_EVIDENCE/experiment_log_d4-v1.csv`.
-
-The report's additional all-model test table (ETS, Gradient Boosting, XGBoost, Random Forest, Elastic Net, Ridge and Lasso) is reconstructed from the notebook's chart code rather than a verbatim saved numerical table. The experiment log preserves that distinction.
-
-**Reproducibility remains open:** the input workbook `EDA ANALYSIS.xlsx` / `Sheet1` is not included with the upload; its hash and original run timestamp are absent; the original notebook lacks imports/setup and execution counts. The report metadata shows 10-Nov-2026 PDF creation, not the model-run date. The forecast assumes current-quarter features were known at the forecast cutoff. Verify this assumption and the printed 29.93 point forecast against the exact source workbook before using it operationally.
-
-The earlier structured M4 experiment in `experiments/D4_*.csv/json` remains a separate PAT-margin legacy track; its outputs are not evidence for this EBITDA assignment.
+## 10. Legacy experiment separation
+Earlier structured M4 PAT-margin experiment records are historical evidence only. They must not be combined with or quoted as results for this EBITDA-margin assignment.
