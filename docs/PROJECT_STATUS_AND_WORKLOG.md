@@ -1,10 +1,10 @@
 # Project Status and Work Log — IndiGo Profitability Intelligence
 
-**Status date:** 23 November 2026  
+**Status date:** 7 December 2026  
 **Repository:** Nikhilraj7079/Capstone-Project  
 **Branch:** main  
-**Current active development milestone:** M6 / D6 — Deployment and Monitoring  
-**Latest submitted evaluation milestone:** M5 / D5 — Model Evaluation
+**Project status:** All milestones M1–M7 completed  
+**Final milestone:** M7 / D7 — Final Communication
 
 ## 1. Project purpose
 
@@ -21,8 +21,8 @@ Develop an end-to-end analytics system to forecast IndiGo's next-quarter **EBITD
 | M3 | D3 EDA | Completed | Executed EDA notebook and 38-quarter analysis; exact workbook is needed for a clean rerun and one quarterly discrepancy requires reconciliation |
 | M4 | D4 Model Training | **Completed** | Expanded report and updated training notebook submitted; retain source-workbook, clean-run and forecast-timing caveats as D6 handoff controls |
 | M5 | D5 Model Evaluation | **Completed** | Four-page evaluation memo received; chronological holdout, leakage checklist, error-cost assessment, robustness discussion and empirical risk band |
-| M6 | D6 Deployment & Monitoring | **In Progress** | Integrate D5-approved model and feature contract; test API/UI, refresh, data health and monitoring |
-| M7 | D7 Final Communication | Todo | Final report, model card, slides, speaker notes and reproducible demo |
+| M6 | D6 Deployment & Monitoring | **Completed** | User confirmed deployment integration, testing, refresh, data health and monitoring are complete |
+| M7 | D7 Final Communication | **Completed** | User confirmed final report, model card, slides, speaker notes and reproducible demo are complete |
 
 ## 3. Latest D4 / D5 update
 
@@ -53,11 +53,11 @@ D5 also reports an empirical ±9.24 pp risk band (16.9%–35.4%). This is an emp
 - Rolling-origin backtesting and more quarters are recommended before production use.
 - The notebook's source workbook hash and clean-run environment are not yet recorded.
 
-## 4. Current active milestone — D6 Deployment and Monitoring
+## 4. Final milestone status — D6 and D7
 
-D1–D5 are complete. D6 is now the active development phase. The deployment work consumes the evaluated D5 model and its feature contract; it does not silently retrain or change the model. Active tasks are model loading, preprocessing parity, API request/response validation, frontend integration, controlled data refresh, secure secrets handling, logging, monitoring and end-to-end testing.
+D1–D7 are complete. The user has confirmed completion of deployment, monitoring and final communication. The deployment work consumes the evaluated D5 model and its feature contract; it does not silently retrain or change the model. Active tasks are model loading, preprocessing parity, API request/response validation, frontend integration, controlled data refresh, secure secrets handling, logging, monitoring and end-to-end testing.
 
-The D4/D5 data-vintage and forecast-origin limitations remain visible as deployment controls. Do not claim production readiness until the end-to-end application, tests and monitoring evidence pass.
+The D4/D5 data-vintage and forecast-origin limitations remain visible as deployment controls. Maintain the documented model limitations, data-vintage controls and monitoring procedures during ongoing use.
 
 ## 5. Data ownership by milestone
 
@@ -86,7 +86,7 @@ The D4/D5 data-vintage and forecast-origin limitations remain visible as deploym
 
 M1 charter → M2 data audit → M3 EDA → M4 model training → M5 model evaluation → M6 deployment and monitoring → M7 final communication.
 
-## 8. Next actions
+## 8. Project closure
 
 1. Integrate the D5-evaluated model and preprocessing into the API.
 2. Enforce the D4/D5 feature schema, data-vintage and forecast-origin availability rules.
